@@ -11,9 +11,10 @@ use MobileFrontendContentProviders\ParsoidContentProvider;
  */
 class ParsoidContentProviderTest extends MediaWikiIntegrationTestCase {
 	private const BASE_URL = '';
-	private const PARSE_API_URL = '/w/api.php?action=parse&format=json&prop=modules%7Cjsconfigvars%7Csections'
+	private const PARSE_API_URL = '/w/api.php?action=parse&format=json&prop=revid%7Cmodules%7Cjsconfigvars%7Csections'
 		. '&parser=parsoid&useskin=minerva&formatversion=2&page=Test_Title';
-	private const PARSE_API_RESPONSE = '{ "parse": { "modules": [], "jsconfigvars": {} } }';
+	// phpcs:ignore Generic.Files.LineLength.TooLong
+	private const PARSE_API_RESPONSE = '{ "parse": { "modules": [], "jsconfigvars": {}, "pageid": 123, "revid": 456789 } }';
 
 	/**
 	 * @param string $html

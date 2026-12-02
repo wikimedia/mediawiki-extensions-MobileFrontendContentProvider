@@ -57,7 +57,7 @@ class ParsoidContentProvider implements IContentProvider {
 	private function addModulesAndConfigToPage( OutputPage $out ) {
 		$title = $out->getTitle();
 		$url = $this->baseUrl . '/w/api.php';
-		$url .= '?action=parse&format=json&prop=modules%7Cjsconfigvars%7Csections&parser=parsoid';
+		$url .= '?action=parse&format=json&prop=revid%7Cmodules%7Cjsconfigvars%7Csections&parser=parsoid';
 		$url .= '&useskin=' . $this->skinName . '&formatversion=2&page=';
 		$url .= urlencode( $title->getPrefixedDBkey() );
 		$response = MediaWikiServices::getInstance()->getHttpRequestFactory()
@@ -72,6 +72,11 @@ class ParsoidContentProvider implements IContentProvider {
 		$parse = $resp['parse'] ?? [];
 		$out->addModules( $parse[ 'modules' ] ?? [] );
 		$out->addJsConfigVars( $parse['jsconfigvars'] ?? [] );
+		// Forward certain variables so that the page is not registered as "missing"
+		$out->addJsConfigVars( [
+			'wgArticleId' => $parse['pageid'],
+			'wgRevisionId' => $parse['revid'],
+		] );
 		$sections = $parse['sections'] ?? null;
 		if ( $sections ) {
 			$tocPout = new ParserOutput;
